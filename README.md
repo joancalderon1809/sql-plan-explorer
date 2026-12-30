@@ -15,7 +15,7 @@ Explica por qué una consulta SQL es lenta y comprueba qué índice la mejora.
 - **Señala el problema** en español: filas leídas de más, columnas dentro de una función, búsquedas que empiezan con `%`, cálculos de filas muy lejanos.
 - **Prueba los índices:** crea cada candidato, repite la consulta, mide y lo deshace. Solo recomienda los que PostgreSQL usó y mejoraron el costo.
 
-En el ejemplo de la captura, un índice en `detalle (pedido_id)` baja la consulta de unos 130 ms a 6 ms.
+En el ejemplo de la captura, un índice en `detalle (pedido_id)` baja la consulta de más de 100 ms a menos de 10 ms.
 
 ## Cómo ejecutarlo
 

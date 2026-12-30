@@ -68,7 +68,7 @@ export function App() {
         <h1>SQL Plan Explorer</h1>
         <p className="lead">Escribe una consulta. PostgreSQL la ejecuta aquí mismo y ves en qué paso se va el tiempo.</p>
         <div className="examples">{EXAMPLES.map((e) => <button key={e.name} aria-pressed={sql === e.sql} onClick={() => { setSql(e.sql); if (tables) void analyze(e.sql) }}>{e.name}</button>)}</div>
-        <textarea aria-label="Consulta SQL" spellCheck={false} value={sql} rows={Math.min(14, Math.max(6, sql.split('\n').length + 1))} onChange={(e) => setSql(e.target.value)}
+        <textarea aria-label="Consulta SQL" spellCheck={false} value={sql} rows={Math.min(16, Math.max(6, sql.split('\n').length + 3))} onChange={(e) => setSql(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (tables && !busy) void analyze(sql) } }} />
         <button className="go" disabled={!tables || busy} onClick={() => void analyze(sql)}>{!tables ? 'Preparando la base de datos…' : busy ? 'Analizando…' : 'Analizar consulta'}</button>
         {error && <p role="alert" className="error">{error}</p>}
@@ -98,7 +98,7 @@ export function App() {
                     <button onClick={() => void apply(t.sql)}>Crear índice</button>
                   </div>
                 ))}
-                {pending > 0 && <p>Quedan {pending} por probar…</p>}
+                {pending > 0 && <p>{pending === 1 ? 'Falta probar uno…' : `Faltan probar ${pending}…`}</p>}
               </div>
             )}
             <div className="plan-head"><h3>{trial ? 'Plan con el índice' : 'Plan de la consulta'}</h3><p>Los datos suben desde las tablas hasta el resultado. El grosor indica cuántas filas pasan.</p></div>
